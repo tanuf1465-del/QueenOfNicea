@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shanzay ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#ffb6d5,#ff4e8b,#7b5cff);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.page{display:none;padding:25px;min-height:100vh;}
+.active{display:block;}
+
+h1{font-size:2.4rem;margin-top:40px;}
+
+button{
+background:#ff4e8b;
+border:none;
+padding:14px 26px;
+margin:10px;
+border-radius:30px;
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+button:hover{transform:scale(1.08);}
+
+/* gifts */
+.gifts{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:40px;}
+.gift{
+background:rgba(255,255,255,0.12);
+padding:20px;
+border-radius:22px;
+width:300px;
+backdrop-filter:blur(10px);
+cursor:pointer;
+}
+
+.stickers img{width:70px;margin:6px;}
+
+.quiz-box{
+background:rgba(255,255,255,0.12);
+padding:22px;
+border-radius:18px;
+margin-top:20px;
+}
+
+/* BIG POPUP */
+.bigPopup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:linear-gradient(135deg,#ff4e8b,#ffb6d5);
+padding:30px 40px;
+border-radius:20px;
+font-size:24px;
+font-weight:700;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+animation:pop 0.5s ease;
+z-index:999;
+}
+
+@keyframes pop{
+from{opacity:0;transform:translate(-50%,-70%) scale(0.6);}
+to{opacity:1;transform:translate(-50%,-50%) scale(1);}
+}
+
+/* Gift 2 note */
+.note{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:18px;
+font-family:'Pacifico';
+font-size:clamp(16px,4vw,22px);
+line-height:1.8;
+color:white;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* FINAL */
+.final{
+font-size:clamp(14px,4vw,22px);
+line-height:1.8;
+padding:25px;
+background:rgba(255,255,255,0.12);
+border-radius:20px;
+}
+
+/* BIG HEART */
+.bigheart{
+position:fixed;
+font-size:180px;
+opacity:0.18;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:translate(-50%,-50%) scale(1);}
+50%{transform:translate(-50%,-50%) scale(1.2);}
+100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* BOUNCING FINAL BUTTON */
+.bounceBtn{
+font-size:20px;
+padding:18px 34px;
+animation:bounce 1.4s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="popup"></div>
+
+<!-- START -->
+<div id="start" class="page active">
+<h1>Will you be mine forever? 🥺</h1>
+<button onclick="showPage('home')">Yes</button>
+<button onclick="showPage('home')">YES</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+<h1>Choose Your Gift 🎁</h1>
+
+<div class="gifts">
+
+<div class="gift" onclick="showPage('quiz')">
+<h2>Gift 1</h2>
+<div class="stickers">
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+<img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+<img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+</div>
+</div>
+
+<div class="gift" onclick="showPage('gift2')">
+<h2>Gift 2</h2>
+<div class="stickers">
+<img src="https://media.giphy.com/media/XIqCQx02E1U9W/giphy.gif">
+<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+<img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif">
+</div>
+</div>
+
+</div>
+
+<div id="finallyBtn" style="display:none;">
+<button class="bounceBtn" onclick="showPage('final')">CLICK ME ❤️</button>
+</div>
+
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="page">
+<h1>Quick Quiz for My Baby 💖</h1>
+
+<div class="quiz-box">
+<p>Who is the boss in this relationship?</p>
+<button onclick="wrong()">Shanzay</button>
+<button onclick="wrong()">No one</button>
+<button onclick="correctQ1()">Ahmad</button>
+</div>
+
+<div id="q2" class="quiz-box" style="display:none;">
+<p>Who always starts the fights?</p>
+<button onclick="anyChoice()">Me</button>
+<button onclick="anyChoice()">You</button>
+<button onclick="anyChoice()">No one</button>
+</div>
+
+<div id="q3" class="quiz-box" style="display:none;">
+<p>Where do you plan on spending the rest of your life?</p>
+<button onclick="wrong()">Paris</button>
+<button onclick="wrong()">Mars</button>
+<button onclick="correctQ3()">Ahmad's Heart</button>
+</div>
+
+<div id="q4" class="quiz-box" style="display:none;">
+<p>How many years do you think Ahmad will wait?</p>
+<button onclick="wrong()">2 years</button>
+<button onclick="wrong()">5 years</button>
+<button onclick="correctQ4()">100 years</button>
+</div>
+
+<!-- NEW QUESTION 5 -->
+<div id="q5" class="quiz-box" style="display:none;">
+<p>Not a question. Just tell Ahmad your favourite phrase or word that he uses often. He really wants to know.</p>
+<button onclick="finishQuiz()">Okay</button>
+</div>
+
+</div>
+
+<!-- QUIZ DONE -->
+<div id="quizdone" class="page">
+<h1>Congrats Shanzu, you've passed the test ❤️</h1>
+<button onclick="backHome()">Back</button>
+</div>
+
+<!-- GIFT 2 UPDATED -->
+<div id="gift2" class="page">
+
+<div class="note">
+My dearest Shanzay, thank you for being the way you are. I say this from a place of sincerity that only you and I know even exists. Thank you for choosing me as your man. Thank you for making me feel like the most handsome man in the world. I love everything about you, baby. Every single mole, every single mark — I love it. Everything from the slope of your neck to the curve of your chin, from the incline of your beautiful lips to the decline of your shoulder — there isn’t a single thing I dislike about you, body or mind. I love every part of you.
+
+It’s just love, baby. Love, love, and just love. If it could feed people, it would end world hunger. If I could share it, it would end all wars forever. If it could be written into a book, it would be the most beautiful piece of literature of all time. But I won’t ever share it with anyone. It’s mine. Just mine.
+
+Your precious heart is mine — there is nothing I can compare to this endless affection I carry for you, my love. My love. Yes, you, Shanzay… you are the love of my life. I adore your existence. I always will.
+
+I’m complete.
+</div>
+
+<br>
+<button onclick="gift2Done()">Back</button>
+
+</div>
+
+<!-- FINAL -->
+<div id="final" class="page">
+<div class="bigheart">❤️</div>
+
+<div class="final">
+
+i know i have said this before; but i ahmad khan, promise u to never let go of ur hand no matter how hard things get. 
+i wanted to show u i'll stick by ur side no matter what and i think i did an almost decent job. 
+dearest shanzu u have no idea how sweet my mouth is whenever i say that name.. ahhhhh shanzu... 
+i just wanted to say please wait for me to get my act togather so i can come and take u away to our special place. 
+i know we'll get there inshallah. the thought of that NOT happening doesn't even enter my mind anymore. 
+And Godforbid if anything happens then remember; i'll search for you in a thousand worlds and ten thouasnd life times, 
+every corner of the of the universe. our little universe. 
+you are so pretty that it makes me question how lucky did i have to be to stumble upon u. 
+like u have the kind of beauty that make u care about beauty. hope that makes sense. 
+write this all down so u wont forget, u found u person for life, for forever. 
+this man doesn't falter, doesn't abandon and most certainly doesn't cower in the face of dissuade. 
+i love you 3000.  
+1 million kisses for my baby.  
+A.
+
+</div>
+</div>
+
+<script>
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function popup(text){
+const p=document.createElement("div");
+p.className="bigPopup";
+p.innerText=text;
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),1800);
+}
+
+function wrong(){ popup("wrong answer baby, try again 💔"); }
+
+function correctQ1(){ popup("You are absolutely right 😊"); document.getElementById('q2').style.display='block'; }
+function anyChoice(){ popup("Yes Yes my GF is always right 💖"); document.getElementById('q3').style.display='block'; }
+function correctQ3(){ popup("Correct Answer My little smartypants muahh 💋"); document.getElementById('q4').style.display='block'; }
+function correctQ4(){ popup("You are starting to understand him ❤️"); document.getElementById('q5').style.display='block'; }
+
+function finishQuiz(){ setTimeout(()=>showPage('quizdone'),1000); }
+
+function backHome(){ showPage('home'); }
+function gift2Done(){ showPage('home'); document.getElementById('finallyBtn').style.display='block'; }
+
+</script>
+
+</body>
+</html>
+
